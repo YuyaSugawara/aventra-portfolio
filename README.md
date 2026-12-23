@@ -92,6 +92,9 @@ AVENTRA GROUPが企画からデザイン、開発まで手がけ、いまも運�
 
 - [日本の祝日の計算](samples/japanese-holidays/holidays.mjs)：振替休日と国民の休日も、決まりから計算します。[テスト](samples/japanese-holidays/holidays.test.mjs)は `node --test` で動きます。
 - [なめらかに開くメニュー](samples/opening-motion/index.html)：閉じるときも動きます。追加のライブラリは使いません。
+- [進行表の残り時間](samples/rundown/rundown.mjs)：いまの項目と残り時間、次の項目を出します。
+- [色の読みやすさ](samples/contrast/contrast.mjs)：文字色と背景色のコントラスト比を計算します。
+- [線で描く輪](samples/line-ring/index.html)：細い線だけで立体の輪を描きます。
 
 ## お問い合わせ
 

@@ -92,6 +92,9 @@ Small stand-alone pieces, rewritten from ideas used in the services.
 
 - [Japanese public holidays](samples/japanese-holidays/holidays.mjs): works out substitute holidays from the rules as well. [Tests](samples/japanese-holidays/holidays.test.mjs) run with `node --test`.
 - [A dialog that opens smoothly](samples/opening-motion/index.html): it moves when closing too, with no library.
+- [Running order timer](samples/rundown/rundown.mjs): gives the current item, the time left and what comes next.
+- [Color contrast](samples/contrast/contrast.mjs): works out the contrast ratio of text and background.
+- [A ring drawn with lines](samples/line-ring/index.html): a solid-looking ring made only of thin lines.
 
 ## Contact
 
