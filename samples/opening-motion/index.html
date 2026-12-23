@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なめらかに開くメニュー</title>
+<style>
+  :root { --ease: cubic-bezier(.2, .8, .2, 1) }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.8 system-ui, sans-serif; color: #17181a; background: #f4f5f6 }
+  button { font: inherit; padding: .6em 1.4em; border: 1px solid #17181a; border-radius: 99px; background: #17181a; color: #fff; cursor: pointer }
+  button:focus-visible { outline: 3px solid #7a828c; outline-offset: 3px }
+  dialog { width: min(25em, calc(100vw - 32px)); box-sizing: border-box; padding: 1.6em; border: 0; border-radius: 20px; color: inherit; box-shadow: 0 24px 70px #0003 }
+  dialog h2 { margin: 0 0 .4em; font-size: 1.2em }
+  dialog::backdrop { background: #0006 }
+
+  /* 閉じた形。閉じるときも、ここへ戻ってから消える。 */
+  dialog, dialog::backdrop { opacity: 0; transition: opacity .28s var(--ease), transform .28s var(--ease), overlay .28s allow-discrete, display .28s allow-discrete }
+  dialog { transform: translateY(14px) scale(.97) }
+  /* 開いた形 */
+  dialog[open], dialog[open]::backdrop { opacity: 1 }
+  dialog[open] { transform: none }
+  /* 開きはじめの形 */
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0 }
+    dialog[open] { transform: translateY(14px) scale(.97) }
+  }
+  /* 動きを減らす設定の人には、動かさずに出す。 */
+  @media (prefers-reduced-motion: reduce) { dialog, dialog::backdrop { transition: none } }
+</style>
+</head>
+<body>
+<button type="button" id="open">開く</button>
+<dialog id="box" aria-labelledby="title">
+  <h2 id="title">メニュー</h2>
+  <p>開くときも閉じるときも、同じ速さでなめらかに動きます。Escキーでも閉じます。</p>
+  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<script>document.getElementById('open').onclick = () => document.getElementById('box').showModal()</script>
+</body>
+</html>
